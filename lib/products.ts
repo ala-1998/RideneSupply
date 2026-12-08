@@ -522,7 +522,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Toscana 1kg.',
     tags: ['café', 'grains'],
     icon: '☕',
-    image: '/images/Consommables/caffé-toscana-1kg.jpg',
+    image: '/images/consommables/caffé-toscana-1kg.jpg',
     tone: 0,
   },
 
@@ -962,7 +962,7 @@ export const PRODUCTS: Product[] = [
     description: 'Eau de fleurs d\'oranger distillée, usage pâtisserie & boissons.',
     tags: ['eau', 'alkanaa', 'aromatique'],
     icon: '🌸',
-    image: '/images/sirops/alkanaa-eaudefleurs-1l.jpg',
+    image: '/images/sirops/alkanaa-eaudefleurs-1L.jpg',
     tone: 1,
   },
   {
@@ -1370,7 +1370,7 @@ export const PRODUCTS: Product[] = [
     description: 'Pailles flexibles doubles, coloris assortis.',
     tags: ['materiel', 'paille'],
     icon: '🥤',
-    image: '/images/materielles/PailleFlexiDouble.jpg',
+    image: '/images/materielles/PailleFlexiDOuble.jpg',
     tone: 0,
   },
   {
