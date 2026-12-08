@@ -1,6 +1,6 @@
 export type StockStatus = 'in_stock' | 'limited' | 'on_order' | 'out_of_stock';
 
-export type CategoryId = 'chicha' | 'consommables' | 'verrerie' | 'sirops' | 'materielles' | 'sucre';
+export type CategoryId = 'chicha' | 'consommables' | 'verrerie' | 'sirops' | 'materielles';
 
 export interface Category {
   id: CategoryId;
