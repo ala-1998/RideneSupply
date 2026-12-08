@@ -342,7 +342,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Santos 1kg.',
     tags: ['café', 'grains'],
     icon: '☕',
-    image: '/images/consommables/caffé-cafffésantos-1kg.jpg',
+    image: '/images/Consommables/caffé-cafffésantos-1kg.jpg',
     tone: 0,
   },
   {
@@ -357,7 +357,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Lokardor Esperto 1kg.',
     tags: ['café', 'grains'],
     icon: '☕',
-    image: '/images/consommables/caffé-lokardor-esperto-1kg.jpg',
+    image: '/images/Consommables/caffé-lokardor-esperto-1kg.jpg',
     tone: 1,
   },
   {
@@ -372,7 +372,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café turc Mokador 125g.',
     tags: ['café', 'turc'],
     icon: '☕',
-    image: '/images/consommables/caffé-mokador-turcpure-125g.jpg',
+    image: '/images/Consommables/caffé-mokador-turcpure-125g.jpg',
     tone: 2,
   },
   {
@@ -387,7 +387,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Mokador Classic 1kg.',
     tags: ['café', 'grains'],
     icon: '☕',
-    image: '/images/consommables/caffé-mokador-classico-1kg.jpg',
+    image: '/images/Consommables/caffé-mokador-classico-1kg.jpg',
     tone: 3,
   },
   {
@@ -402,7 +402,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Mokador Classic Ojaune 1kg.',
     tags: ['café', 'grains'],
     icon: '☕',
-    image: '/images/consommables/caffé-mokador-classicojaune-1kg.jpg',
+    image: '/images/Consommables/caffé-mokador-classicojaune-1kg.jpg',
     tone: 0,
   },
   {
@@ -417,7 +417,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Mokador Elite 1kg.',
     tags: ['café', 'grains', 'premium'],
     icon: '☕',
-    image: '/images/consommables/caffé-mokador-elite-1kg.jpg',
+    image: '/images/Consommables/caffé-mokador-elite-1kg.jpg',
     tone: 1,
   },
   {
@@ -432,7 +432,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Mokador Signature 1kg.',
     tags: ['café', 'grains', 'premium'],
     icon: '☕',
-    image: '/images/consommables/caffé-mokador-signature-1kg.jpg',
+    image: '/images/Consommables/caffé-mokador-signature-1kg.jpg',
     tone: 2,
   },
   {
@@ -447,7 +447,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café turc Mokador 125g.',
     tags: ['café', 'turc'],
     icon: '☕',
-    image: '/images/consommables/caffé-mokador-turcpure-125g.jpg',
+    image: '/images/Consommables/caffé-mokador-turcpure-125g.jpg',
     tone: 3,
   },
   {
@@ -462,7 +462,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Roma 1kg.',
     tags: ['café', 'grains'],
     icon: '☕',
-    image: '/images/consommables/caffé-roma-1kg.jpg',
+    image: '/images/Consommables/caffé-roma-1kg.jpg',
     tone: 0,
   },
   {
@@ -477,7 +477,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Saint Carlo Orange 1kg.',
     tags: ['café', 'grains'],
     icon: '☕',
-    image: '/images/consommables/caffé-saintcarlo-oranger.jpg',
+    image: '/images/Consommables/caffé-saintcarlo-oranger.jpg',
     tone: 1,
   },
   {
@@ -492,7 +492,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Saint Carlo Blanc 1kg.',
     tags: ['café', 'grains'],
     icon: '☕',
-    image: '/images/consommables/caffé-sancarlo-blanc-1kg.jpg',
+    image: '/images/Consommables/caffé-sancarlo-blanc-1kg.jpg',
     tone: 2,
   },
   {
@@ -507,7 +507,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Saint Carlo Moyenne Brune 1kg.',
     tags: ['café', 'grains'],
     icon: '☕',
-    image: '/images/consommables/caffé-sancarlo-moyenne-brune-1kg.jpg',
+    image: '/images/Consommables/caffé-sancarlo-moyenne-brune-1kg.jpg',
     tone: 3,
   },
   {
@@ -522,7 +522,7 @@ export const PRODUCTS: Product[] = [
     description: 'Café en grains Toscana 1kg.',
     tags: ['café', 'grains'],
     icon: '☕',
-    image: '/images/consommables/caffé-toscana-1kg.jpg',
+    image: '/images/Consommables/caffé-toscana-1kg.jpg',
     tone: 0,
   },
 
