@@ -1,25 +1,39 @@
 // components/catalog/CatalogSection.tsx
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import CategoryFilter, { type StockFilter } from './CategoryFilter';
 import ProductCard from './ProductCard';
-import { CATEGORIES, PRODUCTS, countByCategory } from '@/lib/products';
+import { CATEGORIES, PRODUCTS, countByCategory, shuffleProducts } from '@/lib/products';
 import type { CategoryId } from '@/lib/types';
 
 export default function CatalogSection() {
   const [activeCategory, setActiveCategory] = useState<CategoryId | 'all'>('all');
   const [query, setQuery] = useState('');
   const [stockFilter, setStockFilter] = useState<StockFilter>('all');
+  const [shuffleSeed, setShuffleSeed] = useState(0);
   const reduce = useReducedMotion();
 
   const counts = useMemo(() => countByCategory(PRODUCTS), []);
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setShuffleSeed(Math.floor(Math.random() * 0x100000000));
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const handleCategoryChange = (category: CategoryId | 'all') => {
+    setActiveCategory(category);
+    setShuffleSeed(Math.floor(Math.random() * 0x100000000));
+  };
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
 
-    return PRODUCTS.filter((p) => {
+    const matchingProducts = PRODUCTS.filter((p) => {
       if (activeCategory !== 'all' && p.category !== activeCategory) return false;
       if (stockFilter !== 'all' && p.stock !== stockFilter) return false;
       if (!q) return true;
@@ -29,7 +43,9 @@ export default function CatalogSection() {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [activeCategory, query, stockFilter]);
+
+    return shuffleProducts(matchingProducts, shuffleSeed);
+  }, [activeCategory, query, stockFilter, shuffleSeed]);
 
   return (
     <section id="catalogue" className="relative scroll-mt-24 pb-24 pt-20">
@@ -49,7 +65,7 @@ export default function CatalogSection() {
 
         <CategoryFilter
           activeCategory={activeCategory}
-          onCategoryChange={setActiveCategory}
+          onCategoryChange={handleCategoryChange}
           query={query}
           onQueryChange={setQuery}
           stockFilter={stockFilter}
@@ -68,7 +84,7 @@ export default function CatalogSection() {
             </p>
             <button
               onClick={() => {
-                setActiveCategory('all');
+                handleCategoryChange('all');
                 setQuery('');
                 setStockFilter('all');
               }}
@@ -96,7 +112,7 @@ export default function CatalogSection() {
             <button
               key={c.id}
               onClick={() => {
-                setActiveCategory(c.id);
+                handleCategoryChange(c.id);
                 document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' });
               }}
               className="group rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 text-left transition hover:border-gold-500/25 hover:bg-white/[0.04]"

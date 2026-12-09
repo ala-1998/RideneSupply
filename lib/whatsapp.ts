@@ -2,8 +2,8 @@
 import type { Product } from './types';
 import { STOCK_META } from './types';
 
-/** ⚠️ Remplacez par votre numéro WhatsApp Business (format international, sans +) */
-export const WHATSAPP_NUMBER = '216XXXXXXXX';
+/** Numéro WhatsApp Business au format international, sans + ni espaces. */
+export const WHATSAPP_NUMBER = '21629051170';
 
 export interface OrderLine {
   product: Product;

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import StockBadge from './StockBadge';
 import { CATEGORY_ACCENT } from '@/lib/products';
@@ -56,11 +57,14 @@ export default function ProductCard({
         {/* Tsawira walla Emoji */}
         <div className="absolute inset-0 grid place-items-center">
           {product.image ? (
-            <img 
-              src={product.image} 
+            <Image
+              src={product.image}
               alt={product.name}
+              fill
+              sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              quality={75}
               loading="lazy"
-              className="absolute inset-0 w-full h-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+              className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
             <span className="text-5xl opacity-70 transition-transform duration-500 group-hover:scale-110">
