@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { MapContainer, TileLayer, Marker, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
 
@@ -14,45 +13,41 @@ const customIcon = L.icon({
 });
 
 interface LocationMapProps {
-  initialPos: { lat: number; lng: number };
+  initialPos: { lat: number; lng: number } | null;
   onLocationChange: (lat: number, lng: number) => void;
 }
 
-// Component bch n7arkou el pin
-function LocationMarker({ initialPos, onLocationChange }: LocationMapProps) {
-  const [position, setPosition] = useState(initialPos);
+const DEFAULT_MAP_POSITION = { lat: 36.8065, lng: 10.1815 };
 
+function LocationMarker({ initialPos, onLocationChange }: LocationMapProps) {
   useMapEvents({
     click(e) {
-      setPosition(e.latlng);
       onLocationChange(e.latlng.lat, e.latlng.lng);
     },
   });
 
-  return (
-    <Marker
-      position={position}
-      icon={customIcon}
-      draggable={true}
-      eventHandlers={{
-        dragend(e) {
-          const marker = e.target;
-          const pos = marker.getLatLng();
-          setPosition(pos);
-          onLocationChange(pos.lat, pos.lng);
-        },
-      }}
-    />
-  );
+  if (!initialPos) return null;
+
+  return <Marker
+    position={initialPos}
+    icon={customIcon}
+    draggable
+    eventHandlers={{
+      dragend(e) {
+        const position = e.target.getLatLng();
+        onLocationChange(position.lat, position.lng);
+      },
+    }}
+  />;
 }
 
 export default function LocationMap(props: LocationMapProps) {
   return (
     <div className="h-64 w-full overflow-hidden rounded-xl border border-white/10">
       <MapContainer
-        center={props.initialPos}
-        zoom={16}
-        scrollWheelZoom={true}
+        center={props.initialPos ?? DEFAULT_MAP_POSITION}
+        zoom={13}
+        scrollWheelZoom
         style={{ height: '100%', width: '100%', zIndex: 0 }}
       >
         <TileLayer

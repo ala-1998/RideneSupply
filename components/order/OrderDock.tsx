@@ -34,7 +34,7 @@ export default function OrderDock() {
               </span>
               <span className="text-left">
                 <span className="block text-[13px] font-semibold text-white">
-                  Finaliser la commande
+                  Voir le panier
                 </span>
                 <span className="block text-[11px] text-white/40">
                   ≈ {formatTND(total)} · via WhatsApp

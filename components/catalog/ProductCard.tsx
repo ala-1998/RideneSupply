@@ -15,7 +15,7 @@ export default function ProductCard({
   product: Product;
   index?: number;
 }) {
-  const { items, add, setQty, openModal } = useOrder();
+  const { items, add, setQty } = useOrder();
   const reduce = useReducedMotion();
 
   const qty = items[product.id] ?? 0;
@@ -30,10 +30,9 @@ export default function ProductCard({
     e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
   };
 
-  const handleOrder = () => {
+  const handleAdd = () => {
     if (disabled) return;
-    if (qty === 0) add(product.id, 1);
-    openModal();
+    add(product.id, 1);
   };
 
   return (
@@ -46,7 +45,7 @@ export default function ProductCard({
       onMouseMove={onMouseMove}
       className={cn(
         'glow-card group flex flex-col overflow-hidden rounded-2xl border border-white/[0.07]',
-        'bg-ink-900/60 shadow-card transition-colors duration-300 hover:border-gold-500/25'
+        'bg-[#2a211c]/70 shadow-card backdrop-blur-md transition-colors duration-300 hover:border-[#d7c6b3]/20'
       )}
     >
       {/* Visuel (TSAWWER HNA) */}
@@ -145,7 +144,7 @@ export default function ProductCard({
           </div>
 
           <button
-            onClick={handleOrder}
+            onClick={handleAdd}
             disabled={disabled}
             className={cn(
               'mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-semibold transition active:scale-[0.99]',
@@ -154,8 +153,12 @@ export default function ProductCard({
                 : 'border border-gold-500/30 bg-gold-500/10 text-gold-300 hover:border-gold-500/50 hover:bg-gold-500/15 hover:shadow-glow'
             )}
           >
-            {disabled ? 'Indisponible' : 'Commander via WhatsApp'}
-            {!disabled && <span aria-hidden>↗</span>}
+            {disabled ? 'Indisponible' : (
+              <>
+                <span aria-hidden className="text-base leading-none">+</span>
+                Ajouter au panier
+              </>
+            )}
           </button>
 
           <p className="mt-2 text-center text-[10px] text-white/25">{meta.short}</p>

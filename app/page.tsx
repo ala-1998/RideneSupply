@@ -1,6 +1,7 @@
 import Image from 'next/image'; // 👈 Zidna hadhi
 import Hero from '@/components/sections/Hero';
 import CatalogSection from '@/components/catalog/CatalogSection';
+import ProcessCard from '@/components/sections/ProcessCard';
 
 const PROCESS = [
   { step: '01', title: 'Filtrez', text: 'Choisissez une catégorie et vérifiez le statut de stock en direct.' },
@@ -28,21 +29,20 @@ export default function Home() {
 
           <div className="grid gap-4 md:grid-cols-3">
             {PROCESS.map((p) => (
-              <div
+              <ProcessCard
                 key={p.step}
-                className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 transition hover:border-gold-500/25"
-              >
-                <span className="font-display text-sm font-semibold text-gold-500/70">{p.step}</span>
-                <h3 className="mt-3 font-display text-lg font-semibold text-white">{p.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-white/45">{p.text}</p>
-              </div>
+                step={p.step}
+                title={p.title}
+                text={p.text}
+                index={Number(p.step) - 1}
+              />
             ))}
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.06] py-12">
+      <footer className="border-t border-[#d7c6b3]/10 bg-[#30251f]/35 py-12 backdrop-blur-md">
         <div className="container-x flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
           
           {/* LOGO FEL 9A3 */}

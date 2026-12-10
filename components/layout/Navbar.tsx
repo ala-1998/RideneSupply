@@ -65,11 +65,16 @@ export default function Navbar() {
 
           <button
             onClick={openModal}
-            className="relative rounded-full bg-gradient-to-b from-gold-400 to-gold-600 px-4 py-2 text-[13px] font-semibold text-ink-950 transition hover:shadow-glow active:scale-[0.98]"
+            aria-label={`Ouvrir le panier${count > 0 ? `, ${count} article${count > 1 ? 's' : ''}` : ''}`}
+            className="relative grid h-10 w-10 place-items-center rounded-full bg-gradient-to-b from-gold-400 to-gold-600 text-ink-950 transition hover:shadow-glow active:scale-[0.98]"
           >
-            Commander
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+              <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="10" cy="20" r="1.25" fill="currentColor" />
+              <circle cx="18" cy="20" r="1.25" fill="currentColor" />
+            </svg>
             {count > 0 && (
-              <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-white px-1 text-[10px] font-bold text-ink-950">
+              <span aria-live="polite" className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-white px-1 text-[10px] font-bold text-ink-950">
                 {count}
               </span>
             )}

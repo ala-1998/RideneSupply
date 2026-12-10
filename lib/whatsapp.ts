@@ -11,14 +11,14 @@ export interface OrderLine {
 }
 
 export interface OrderCustomer {
-  businessName: string;
-  ownerName: string;
+  fullName: string;
   phone: string;
-  locationUrl?: string;
-  notes?: string;
+  email?: string;
+  latitude: number;
+  longitude: number;
 }
 
-export function buildOrderMessage(lines: OrderLine[], customer: OrderCustomer): string {
+export function buildOrderMessage(lines: OrderLine[], customer?: OrderCustomer): string {
   const now = new Date().toLocaleString('fr-FR', {
     day: '2-digit',
     month: '2-digit',
@@ -42,17 +42,22 @@ export function buildOrderMessage(lines: OrderLine[], customer: OrderCustomer): 
     .join('\n\n');
 
   const parts = [
-    `🛒 *NOUVELLE DEMANDE DE DEVIS*`,
+    `🛒 *NOUVELLE COMMANDE*`,
     `📅 ${now}`,
-    ``,
-    `🏪 *CLIENT*`,
-    `• Établissement : ${customer.businessName || '—'}`,
-    `• Responsable : ${customer.ownerName || '—'}`,
-    `• Téléphone : ${customer.phone || '—'}`,
   ];
 
-  if (customer.locationUrl) {
-    parts.push(`• Position GPS : ${customer.locationUrl}`);
+  if (customer) {
+    parts.push(
+      ``,
+      `🏪 *CLIENT*`,
+      `• Nom complet : ${customer.fullName}`,
+      `• Téléphone : ${customer.phone}`,
+      ...(customer.email ? [`• Email : ${customer.email}`] : []),
+      ``,
+      `📍 *LIVRAISON*`,
+      `• Coordonnées GPS : ${customer.latitude}, ${customer.longitude}`,
+      `• Carte : ${mapsUrl(customer.latitude, customer.longitude)}`,
+    );
   }
 
   parts.push(
@@ -61,19 +66,15 @@ export function buildOrderMessage(lines: OrderLine[], customer: OrderCustomer): 
     ``,
     productBlock,
     ``,
-    `💰 *TOTAL ESTIMÉ : ${total.toFixed(2)} DT*`,
+    `💰 *TOTAL : ${total.toFixed(2)} DT*`,
   );
-
-  if (customer.notes?.trim()) {
-    parts.push(``, `📝 *Notes :* ${customer.notes.trim()}`);
-  }
 
   parts.push(``, `— Envoyé depuis le catalogue BESSOU Supply`);
 
   return parts.join('\n');
 }
 
-export function buildWhatsAppLink(lines: OrderLine[], customer: OrderCustomer): string {
+export function buildWhatsAppLink(lines: OrderLine[], customer?: OrderCustomer): string {
   const text = buildOrderMessage(lines, customer);
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
