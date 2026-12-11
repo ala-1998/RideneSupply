@@ -5,7 +5,7 @@ import './globals.css';
 
 import SmoothScroll from '@/components/providers/SmoothScroll';
 import { OrderProvider } from '@/components/providers/OrderProvider';
-import Background from '@/components/layout/Background';
+import VideoBackground from '@/components/layout/VideoBackground';
 import Navbar from '@/components/layout/Navbar';
 import OrderDock from '@/components/order/OrderDock';
 import OrderModal from '@/components/order/OrderModal';
@@ -22,8 +22,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${sans.variable} ${display.variable} dark`} suppressHydrationWarning>
-      <body className="isolate text-white/85 font-sans antialiased selection:bg-gold-500/30 selection:text-white">
-        <Background />
+      <body className="text-white/85 font-sans antialiased">
+        <VideoBackground />
         <OrderProvider>
           <SmoothScroll />
           <Navbar />

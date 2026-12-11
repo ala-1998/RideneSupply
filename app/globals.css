@@ -11,10 +11,6 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  body {
-    background: #1c1816;
-  }
-
   /* Lenis smooth scroll */
   html.lenis { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
