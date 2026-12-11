@@ -516,7 +516,7 @@ export const PRODUCTS: Product[] = [
     brand: 'Toscana',
     category: 'consommables',
     unit: 'paquet',
-    price: 37,
+    price: 34.5,
     stock: 'in_stock',
     stockQty: 35,
     description: 'Café en grains Toscana 1kg.',
